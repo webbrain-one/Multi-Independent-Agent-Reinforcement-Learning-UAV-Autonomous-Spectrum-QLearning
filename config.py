@@ -3,6 +3,7 @@
 # Configuration File
 #################################
 """
+import os
 
 Config_General = {'NUM_UAV': 5, 'NUM_EPS': 40, 'NUM_STEP': 125, 'NUM_PKT': 1,
                   'Location_SaveFile': 0, 'CSI_SaveFile': 0, 'Energy_SaveFile': 0, 'PlotLocation': 1, 'DF': 0,
@@ -33,3 +34,6 @@ pathEnergy = 'ConfigData/Energy_UAV_%d_Size_%d_Region_%d' % (Config_General.get(
 Config_Path = {'PathH': pathH, 'PathDist': pathDist, 'pathEnergy': pathEnergy}
 
 Float_Precision = 2
+
+if not os.path.exists('ConfigData'):
+    os.makedirs('ConfigData')
